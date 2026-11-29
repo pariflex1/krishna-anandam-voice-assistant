@@ -1,7 +1,18 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { AlertCircle, Send, Sparkles, X } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowRight,
+  Building2,
+  Landmark,
+  MapPin,
+  Mic,
+  Send,
+  ShieldCheck,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { useVoiceAssistant } from "@/hooks/useVoiceAssistant";
 import type { LanguageCode, VoiceState } from "@/types";
 import { Header } from "./Header";
@@ -21,9 +32,9 @@ function langKey(language: LanguageCode): LangKey {
 }
 
 const WELCOME_TITLE: Record<LangKey, string> = {
-  hi: "नमस्ते जी, मैं आपका वॉइस असिस्टेंट हूँ",
-  en: "Namaste Ji, I am your voice assistant",
-  hinglish: "Namaste Ji, main aapka voice assistant hoon",
+  hi: "अपने सपने का घर, अब आवाज़ से खोजें",
+  en: "Find your dream home by voice",
+  hinglish: "Apne sapne ka ghar, ab awaaz se khojein",
 };
 
 const WELCOME_BODY: Record<LangKey, string> = {
@@ -31,6 +42,24 @@ const WELCOME_BODY: Record<LangKey, string> = {
   en: "Ask about Krishna Anandam in Hindi, Hinglish or English. Get clear answers about the villas, plots, pricing, location and amenities, spoken back to you.",
   hinglish:
     "Krishna Anandam ke baare mein Hindi, Hinglish ya English mein sawaal poochhein. Villa, plot, price, location aur amenities ki poori jaankari seedhe awaaz mein paayein.",
+};
+
+const HERO_CTA: Record<LangKey, string> = {
+  hi: "माइक से पूछें",
+  en: "Ask with mic",
+  hinglish: "Mic se poochhein",
+};
+
+const HERO_HINT: Record<LangKey, string> = {
+  hi: "या नीचे टाइप करें / झटपट प्रश्न चुनें",
+  en: "or type below / pick a quick question",
+  hinglish: "ya neeche type karein / quick question chunein",
+};
+
+const HERO_NOTE: Record<LangKey, string> = {
+  hi: "आवाज़ में स्पष्ट जानकारी",
+  en: "Clear answers by voice",
+  hinglish: "Awaaz mein clear jaankari",
 };
 
 const STATUS: Record<VoiceState, Record<LangKey, string>> = {
@@ -113,42 +142,67 @@ function stateTone(state: VoiceState): string {
 interface HeroProps {
   language: LanguageCode;
   state: VoiceState;
+  onStart: () => void;
 }
 
-function Hero({ language, state }: HeroProps) {
+function Hero({ language, state, onStart }: HeroProps) {
   const key = langKey(language);
-  const chips = ["4.4 Acres", "97 Villas", "JDA Approved", "RERA Registered"];
+  const facts = [
+    { icon: MapPin, label: "4.4 Acres" },
+    { icon: Building2, label: "97 Villas" },
+    { icon: ShieldCheck, label: "JDA Approved" },
+    { icon: Landmark, label: "RERA Registered" },
+  ];
 
   return (
-    <div className="panel relative overflow-hidden p-3 sm:p-6">
-      <div className="relative max-w-xl min-w-0">
-        <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-ink px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-white sm:text-[10px]">
-          <Sparkles className="h-3 w-3" />
-          Voice-first AI concierge
-        </span>
-        <h1 className="mt-3 font-display text-[1.35rem] leading-[1.18] tracking-tight text-ink sm:text-3xl lg:text-4xl">
-          {WELCOME_TITLE[key]}
-        </h1>
-        <p className="mt-2.5 max-w-xl text-xs leading-relaxed text-muted sm:text-sm">
-          {WELCOME_BODY[key]}
-        </p>
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {chips.map((chip) => (
-            <span
-              key={chip}
-              className="rounded-full border border-line bg-surface-2 px-2.5 py-1 text-[10px] font-medium text-ink-soft sm:text-[11px]"
+    <div className="panel welcome-card relative overflow-hidden p-4 sm:p-7 lg:p-9">
+      <div className="relative grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_210px] lg:items-center">
+        <div className="min-w-0">
+          <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-white sm:text-[10px]">
+            <Sparkles className="h-3 w-3" />
+            Krishna Anandam · Voice concierge
+          </span>
+          <h1 className="mt-4 font-display text-[1.75rem] leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]">
+            {WELCOME_TITLE[key]}
+          </h1>
+          <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-ink-soft sm:text-sm">
+            {WELCOME_BODY[key]}
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {facts.map(({ icon: Icon, label }) => (
+              <span
+                key={label}
+                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/80 px-3 py-1.5 text-[10px] font-semibold text-ink-soft shadow-[0_1px_2px_rgba(0,0,0,0.04)] sm:text-[11px]"
+              >
+                <Icon className="h-3.5 w-3.5 text-ink" />
+                {label}
+              </span>
+            ))}
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={onStart}
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-xs font-semibold text-white shadow-[0_10px_24px_-12px_rgba(0,0,0,0.8)] transition hover:bg-ink-soft active:scale-[0.98]"
             >
-              {chip}
-            </span>
-          ))}
+              <Mic className="h-4 w-4" />
+              {HERO_CTA[key]}
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <p className="text-[11px] leading-snug text-muted">{HERO_HINT[key]}</p>
+          </div>
         </div>
-      </div>
 
-      <div className="pointer-events-none absolute right-6 top-1/2 hidden -translate-y-1/2 lg:block">
-        <div className="relative h-32 w-32 rounded-full border border-line bg-surface-2">
-          <div className="absolute inset-4 rounded-full border border-line" />
-          <div className="absolute inset-0 grid place-items-center">
-            <AudioWaveform state={state} bars={5} className="h-10 w-14" />
+        <div className="hidden justify-self-end sm:grid">
+          <div className="welcome-orb animate-float relative grid h-40 w-40 place-items-center rounded-full border border-line shadow-[0_18px_40px_-24px_rgba(0,0,0,0.5)] lg:h-48 lg:w-48">
+            <div className="absolute inset-3 rounded-full border border-line" />
+            <div className="absolute inset-7 rounded-full border border-line" />
+            <div className="relative flex flex-col items-center gap-3">
+              <AudioWaveform state={state} bars={5} className="h-10 w-14" />
+              <span className="text-center text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-soft">
+                {HERO_NOTE[key]}
+              </span>
+            </div>
           </div>
         </div>
       </div>
@@ -161,6 +215,8 @@ export function VoiceAssistant() {
   const [draft, setDraft] = useState("");
 
   const key = langKey(va.language);
+  const isWelcomeScreen =
+    va.messages.length <= 1 && va.messages.every((message) => message.role === "assistant");
   const modeLabel =
     va.provider === "openrouter"
       ? "AI Live"
@@ -194,8 +250,12 @@ export function VoiceAssistant() {
       <main className="relative z-10 mx-auto w-full max-w-6xl flex-1 px-2.5 pb-52 pt-3 sm:px-6 sm:pb-40 sm:pt-5 lg:pb-36">
         <div className="grid min-w-0 gap-3 md:gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
           <section className="flex min-w-0 flex-col gap-3 sm:gap-4">
-            {va.messages.length === 0 ? (
-              <Hero language={va.language} state={va.voiceState} />
+            {isWelcomeScreen ? (
+              <Hero
+                language={va.language}
+                state={va.voiceState}
+                onStart={va.toggleMic}
+              />
             ) : (
               <div className="panel p-3 sm:p-4">
                 <Conversation
