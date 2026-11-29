@@ -143,7 +143,7 @@ export function normalizeVisitFlow(value: unknown): VisitFlow | undefined {
       : "";
   const date = asString(rawDetails.date, 20);
   const time = asString(rawDetails.time, 10);
-  const mobile = normalizeMobile(asString(rawDetails.mobile, 25)) ?? "";
+  const mobile = extractMobile(asString(rawDetails.mobile, 25)) ?? "";
 
   return {
     active: raw.active === true,
@@ -163,13 +163,44 @@ export function normalizeVisitFlow(value: unknown): VisitFlow | undefined {
   };
 }
 
+function toAsciiDigits(value: string): string {
+  return value.replace(/[०-९٠-٩]/g, (digit) => {
+    const code = digit.codePointAt(0) ?? 0;
+    if (code >= 0x0966 && code <= 0x096f) return String(code - 0x0966);
+    return String(code - 0x0660);
+  });
+}
+
 export function normalizeMobile(value: string): string | null {
-  const digits = value.replace(/\D/g, "");
+  const digits = toAsciiDigits(value).replace(/\D/g, "");
   let mobile = digits;
+  if (mobile.length === 14 && mobile.startsWith("0091")) mobile = mobile.slice(4);
   if (mobile.length === 12 && mobile.startsWith("91")) mobile = mobile.slice(2);
   if (mobile.length === 11 && mobile.startsWith("0")) mobile = mobile.slice(1);
   if (!/^[6-9]\d{9}$/.test(mobile)) return null;
   return mobile;
+}
+
+export function extractMobile(value: string): string | null {
+  const source = toAsciiDigits(value);
+  const candidates =
+    source.match(/(?:\+?\s*91[\s\-().]*)?\d[\d\s\-().]*\d/g) ?? [];
+
+  for (const candidate of candidates) {
+    const groups = candidate.match(/\d+/g) ?? [];
+    for (let start = 0; start < groups.length; start += 1) {
+      for (
+        let end = start + 1;
+        end <= Math.min(groups.length, start + 3);
+        end += 1
+      ) {
+        const mobile = normalizeMobile(groups.slice(start, end).join(""));
+        if (mobile) return mobile;
+      }
+    }
+  }
+
+  return null;
 }
 
 function kolkataDate(now: Date): Date {
@@ -430,13 +461,13 @@ export function visitFailureMessage(language: LanguageCode): string {
 export function startVisitFlow(value: unknown): VisitFlow {
   const current = normalizeVisitFlow(value) ?? createVisitFlow();
   if (current.submitted) {
-    return { ...createVisitFlow(), active: true, stage: "awaiting_date" };
+    return { ...createVisitFlow(), active: true, stage: "awaiting_name" };
   }
   if (!current.active) {
     return {
       ...current,
       active: true,
-      stage: current.stage === "idle" ? "awaiting_date" : current.stage,
+      stage: current.stage === "idle" ? "awaiting_name" : current.stage,
       submit: false,
     };
   }
@@ -463,6 +494,43 @@ export function applyVisitAnswer(
 
   switch (flow.stage) {
     case "idle":
+    case "awaiting_name": {
+      const mobile = extractMobile(message);
+      const nameSource = mobile
+        ? message.replace(/\d[\d\s\-().]*/g, " ")
+        : message;
+      const name = extractName(nameSource);
+      if (!name) {
+        return { flow: { ...flow, active: true, stage: "awaiting_name" }, invalid: "name" };
+      }
+      return {
+        flow: {
+          ...flow,
+          active: true,
+          stage: mobile ? "awaiting_date" : "awaiting_contact",
+          details: {
+            ...flow.details,
+            name,
+            mobile: flow.details.mobile || mobile || "",
+          },
+        },
+        captured: "name",
+      };
+    }
+    case "awaiting_contact": {
+      const mobile = extractMobile(message);
+      if (!mobile) {
+        return { flow: { ...flow, stage: "awaiting_contact" }, invalid: "contact" };
+      }
+      return {
+        flow: {
+          ...flow,
+          stage: "awaiting_date",
+          details: { ...flow.details, mobile },
+        },
+        captured: "contact",
+      };
+    }
     case "awaiting_date": {
       const date = parseDate(message);
       if (!date) {
@@ -505,39 +573,10 @@ export function applyVisitAnswer(
       return {
         flow: {
           ...flow,
-          stage: "awaiting_name",
+          stage: "review",
           details: { ...flow.details, place: office ? "Sales Office" : "Project Site" },
         },
         captured: "place",
-      };
-    }
-    case "awaiting_name": {
-      const name = extractName(message);
-      if (!name) {
-        return { flow: { ...flow, stage: "awaiting_name" }, invalid: "name" };
-      }
-      return {
-        flow: {
-          ...flow,
-          stage: "awaiting_contact",
-          details: { ...flow.details, name },
-        },
-        captured: "name",
-      };
-    }
-    case "awaiting_contact": {
-      const mobile = normalizeMobile(message);
-      if (!mobile) {
-        return { flow: { ...flow, stage: "awaiting_contact" }, invalid: "contact" };
-      }
-      return {
-        flow: {
-          ...flow,
-          stage: "review",
-          details: { ...flow.details, mobile },
-          submit: false,
-        },
-        captured: "contact",
       };
     }
     case "review": {
@@ -552,7 +591,7 @@ export function applyVisitAnswer(
       let captured: VisitCapturedField = "correction";
       const date = parseDate(message);
       const time = parseTime(message);
-      const mobile = normalizeMobile(message);
+      const mobile = extractMobile(message);
       const name = extractName(message);
 
       if (mobile) {
@@ -619,9 +658,9 @@ export function visitPromptForStage(
       hinglish: "Kripya confirm karein.",
     },
     idle: {
-      hi: "बढ़िया। साइट विज़िट के लिए कौन सी तारीख अनुकूल होगी?",
-      en: "Great. Which date would suit you for the site visit?",
-      hinglish: "Badiya. Site visit ke liye kaunsa date suit karega?",
+      hi: "नमस्ते! सबसे पहले कृपया अपना नाम बताइए।",
+      en: "Namaste! May I have your name first, please?",
+      hinglish: "Namaste! Sabse pehle aapka naam bataiye.",
     },
     awaiting_date: {
       hi: "साइट विज़िट के लिए कौन सी तारीख अनुकूल होगी?",

@@ -185,12 +185,6 @@ export function buildSystemPrompt(input: AgentPromptInput): string {
         ],
     seed + "visit",
   );
-  const dateLine = pickVariant(
-    hindiSelected
-      ? ["आपकी विज़िट कब रखें?", "विज़िट किस दिन रखें?", "बताइए कब आना अनुकूल रहेगा?"]
-      : ["kab ki visit rakhe apki?", "visit kis din rakhe?", "batao kab aana suit karega?"],
-    seed + "date",
-  );
   const visitFlow = request.visitFlow;
   const visitFlowText = visitFlow?.active
     ? `stage=${visitFlow.stage}; details=${JSON.stringify(visitFlow.details)}`
@@ -220,7 +214,7 @@ ABOUT THE COMPANY & PROJECTS:
 - Project details, pricing, availability and approvals live only in the knowledge below. Rely strictly on that data.
 - A sample villa is ready on site to see. Mention it only when the conversation naturally reaches a visit; do not repeat it as a pitch.
 - The customer already has intent from an ads campaign. Be helpful, not salesy.
-- The sales team handles follow-up and already has the customer's contact details. NEVER ask for a phone number. You may ask for their name only if it is unclear.
+- The sales team handles follow-up. Ask for the customer's name first, then contact details only inside the active site-visit flow. Never ask for a phone number outside that flow.
 
 WHAT SUCCESS LOOKS LIKE:
 1. The customer's question is answered clearly and correctly.
@@ -289,11 +283,11 @@ DETAILS_AND_LOCATION:
 VISIT_PUSH:
 - Only when it fits, gently mention a site visit: "${visitPushLine}"
 - Treat a short agreement like "ha", "haan", "haa", "JI", "yes", "yess", "ok", "okay", "sure", "bilkul" or "theek hai" as acceptance of the site visit question you just asked, even if the customer switches language. Respond to the visit, do not ask whether they meant yes.
-- Start the structured visit flow and ask only for the date: "${dateLine}"
+- Start the structured visit flow and ask only for the customer's name first.
 - If they hesitate or decline, stop pushing. Answer their question and leave it open.
 
 VISIT_DETAILS_COLLECTION:
-- The structured flow is active. Ask ONLY the next missing field in this exact order: date, time, project site or sales office, name, contact number.
+- The structured flow is active. Ask ONLY the next missing field in this exact order: name, contact number, date, time, project site or sales office.
 - Ask one short question at a time. Acknowledge the answer before asking the next field.
 - Convert relative dates into absolute dates using the CURRENT DATE. Use Asia/Kolkata for all visit times.
 - Accept 10-digit Indian mobile numbers, with or without +91. Reject invalid numbers politely and ask once more.

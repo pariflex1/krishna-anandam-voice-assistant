@@ -91,6 +91,8 @@ export class SpeechRecognitionService {
   private handlers: RecognitionHandlers;
   private lang = "hi-IN";
   private finalTranscript = "";
+  private continuousMode = false;
+  private restartTimer: number | null = null;
 
   constructor(handlers: RecognitionHandlers) {
     this.handlers = handlers;
@@ -106,13 +108,20 @@ export class SpeechRecognitionService {
     if (this.recognition) this.recognition.lang = lang;
   }
 
+  private clearRestartTimer(): void {
+    if (this.restartTimer !== null) {
+      window.clearTimeout(this.restartTimer);
+      this.restartTimer = null;
+    }
+  }
+
   private ensureRecognition(): SpeechRecognitionLike | null {
     if (!this.ctor) return null;
     if (this.recognition) return this.recognition;
 
     const recognition = new this.ctor();
     recognition.lang = this.lang;
-    recognition.continuous = false;
+    recognition.continuous = this.continuousMode;
     recognition.interimResults = true;
     recognition.maxAlternatives = 1;
 
@@ -150,6 +159,16 @@ export class SpeechRecognitionService {
 
     recognition.onend = () => {
       this.finalTranscript = "";
+      if (this.continuousMode) {
+        this.clearRestartTimer();
+        this.restartTimer = window.setTimeout(() => {
+          this.restartTimer = null;
+          if (!this.continuousMode) return;
+          try {
+            recognition.start();
+          } catch {}
+        }, 250);
+      }
       this.handlers.onEnd?.();
     };
 
@@ -157,38 +176,44 @@ export class SpeechRecognitionService {
     return recognition;
   }
 
-  start(): void {
+  start(continuous = true): void {
     const recognition = this.ensureRecognition();
     if (!recognition) {
       this.handlers.onError?.("unsupported");
       return;
     }
 
+    this.clearRestartTimer();
+    this.continuousMode = continuous;
     this.finalTranscript = "";
     recognition.lang = this.lang;
+    recognition.continuous = continuous;
 
     try {
       recognition.start();
-    } catch {
-      // Recognition is already running; ignore duplicate start attempts.
-    }
+    } catch {}
+  }
+
+  pause(): void {
+    this.continuousMode = false;
+    this.clearRestartTimer();
+    this.finalTranscript = "";
+    try {
+      this.recognition?.stop();
+    } catch {}
   }
 
   stop(): void {
-    try {
-      this.recognition?.stop();
-    } catch {
-      // Ignore stop errors when recognition is not active.
-    }
+    this.pause();
   }
 
   abort(): void {
+    this.continuousMode = false;
+    this.clearRestartTimer();
     this.finalTranscript = "";
     try {
       this.recognition?.abort();
-    } catch {
-      // Ignore abort errors when recognition is not active.
-    }
+    } catch {}
   }
 
   dispose(): void {
