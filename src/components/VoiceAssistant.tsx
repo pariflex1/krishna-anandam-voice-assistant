@@ -31,11 +31,7 @@ function langKey(language: LanguageCode): LangKey {
   return "hinglish";
 }
 
-const WELCOME_TITLE: Record<LangKey, string> = {
-  hi: "अपने सपने का घर, अब आवाज़ से खोजें",
-  en: "Find your dream home by voice",
-  hinglish: "Apne sapne ka ghar, ab awaaz se khojein",
-};
+const WELCOME_TITLE = "Welcome to Krishna Anandam";
 
 const WELCOME_BODY: Record<LangKey, string> = {
   hi: "कृष्णा आनंदम के बारे में हिंदी, हिंग्लिश या इंग्लिश में सवाल पूछें। विला, प्लॉट, कीमत, लोकेशन और सुविधाओं की पूरी जानकारी सीधे आवाज़ में पाएँ।",
@@ -163,7 +159,7 @@ function Hero({ language, state, onStart }: HeroProps) {
             Krishna Anandam · Voice concierge
           </span>
           <h1 className="mt-4 font-display text-[1.75rem] leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]">
-            {WELCOME_TITLE[key]}
+            {WELCOME_TITLE}
           </h1>
           <p className="mt-3 max-w-xl text-[13px] leading-relaxed text-ink-soft sm:text-sm">
             {WELCOME_BODY[key]}

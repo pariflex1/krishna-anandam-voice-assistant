@@ -26,15 +26,10 @@ import type {
 
 const STORAGE_KEY = "krishna-anandam-voice-language";
 const RESUME_LISTENING_DELAY_MS = 250;
+const INITIAL_WELCOME_TEXT = `Welcome to ${projectInfo.name}.`;
 
-function initialWelcomeText(language: LanguageCode): string {
-  if (language === "hi-IN") {
-    return `नमस्ते जी! मैं ${projectInfo.name} का AI सहायक हूँ। आप विला, प्लॉट, कीमत, लोकेशन या सुविधाओं के बारे में पूछ सकते हैं।`;
-  }
-  if (language === "en-US") {
-    return `Namaste! I am the AI assistant for ${projectInfo.name}. You can ask about villas, plots, pricing, location or amenities.`;
-  }
-  return `Namaste Ji! Main ${projectInfo.name} ka AI assistant hoon. Aap villa, plot, price, location ya amenities ke baare mein poochh sakte hain.`;
+function initialWelcomeText(): string {
+  return INITIAL_WELCOME_TEXT;
 }
 
 function welcomeDoneText(language: LanguageCode): string {
@@ -280,7 +275,7 @@ export function useVoiceAssistant() {
     visitFlowRef.current = undefined;
     setVisitFlow(undefined);
 
-    const text = initialWelcomeText(languageRef.current);
+    const text = initialWelcomeText();
     pushMessage({
       id: createId(),
       role: "assistant",
