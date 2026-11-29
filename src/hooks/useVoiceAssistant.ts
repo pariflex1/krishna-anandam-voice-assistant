@@ -11,10 +11,7 @@ import {
   isSpeechSynthesisSupported,
   SpeechSynthesisService,
 } from "@/services/speech/SpeechSynthesis";
-import {
-  normalizeMobile,
-  startVisitFlow,
-} from "@/services/visit/VisitFlow";
+import { normalizeMobile } from "@/services/visit/VisitFlow";
 import type {
   ActivePanel,
   AIProviderName,
@@ -32,12 +29,12 @@ const RESUME_LISTENING_DELAY_MS = 250;
 
 function initialWelcomeText(language: LanguageCode): string {
   if (language === "hi-IN") {
-    return `नमस्ते जी! मैं ${projectInfo.name} का AI सहायक हूँ। सबसे पहले कृपया अपना नाम बताइए।`;
+    return `नमस्ते जी! मैं ${projectInfo.name} का AI सहायक हूँ। आप विला, प्लॉट, कीमत, लोकेशन या सुविधाओं के बारे में पूछ सकते हैं।`;
   }
   if (language === "en-US") {
-    return `Namaste! I am the AI assistant for ${projectInfo.name}. May I have your name first, please?`;
+    return `Namaste! I am the AI assistant for ${projectInfo.name}. You can ask about villas, plots, pricing, location or amenities.`;
   }
-  return `Namaste Ji! Main ${projectInfo.name} ka AI assistant hoon. Sabse pehle aapka naam bataiye.`;
+  return `Namaste Ji! Main ${projectInfo.name} ka AI assistant hoon. Aap villa, plot, price, location ya amenities ke baare mein poochh sakte hain.`;
 }
 
 function welcomeDoneText(language: LanguageCode): string {
@@ -280,9 +277,8 @@ export function useVoiceAssistant() {
     if (welcomedRef.current) return;
     welcomedRef.current = true;
 
-    const flow = startVisitFlow(undefined);
-    visitFlowRef.current = flow;
-    setVisitFlow(flow);
+    visitFlowRef.current = undefined;
+    setVisitFlow(undefined);
 
     const text = initialWelcomeText(languageRef.current);
     pushMessage({
