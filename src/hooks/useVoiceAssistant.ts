@@ -26,7 +26,7 @@ import type {
 
 const STORAGE_KEY = "krishna-anandam-voice-language";
 const RESUME_LISTENING_DELAY_MS = 250;
-const INITIAL_WELCOME_TEXT = `Welcome to ${projectInfo.name}.`;
+const INITIAL_WELCOME_TEXT = `Welcome to ${projectInfo.name}. I am your AI voice assistant. How can I help you today?`;
 
 function initialWelcomeText(): string {
   return INITIAL_WELCOME_TEXT;

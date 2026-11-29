@@ -34,10 +34,10 @@ function langKey(language: LanguageCode): LangKey {
 const WELCOME_TITLE = "Welcome to Krishna Anandam";
 
 const WELCOME_BODY: Record<LangKey, string> = {
-  hi: "कृष्णा आनंदम के बारे में हिंदी, हिंग्लिश या इंग्लिश में सवाल पूछें। विला, प्लॉट, कीमत, लोकेशन और सुविधाओं की पूरी जानकारी सीधे आवाज़ में पाएँ।",
-  en: "Ask about Krishna Anandam in Hindi, Hinglish or English. Get clear answers about the villas, plots, pricing, location and amenities, spoken back to you.",
+  hi: "मैं आपका AI वॉइस असिस्टेंट हूँ। विला, प्लॉट, कीमत, लोकेशन, सुविधा या साइट विज़िट के बारे में पूछें।",
+  en: "I am your AI assistant. Ask me about villas, plots, pricing, location, amenities, or a site visit.",
   hinglish:
-    "Krishna Anandam ke baare mein Hindi, Hinglish ya English mein sawaal poochhein. Villa, plot, price, location aur amenities ki poori jaankari seedhe awaaz mein paayein.",
+    "Main aapka AI assistant hoon. Villa, plot, price, location, amenities ya site visit ke baare mein poochhein.",
 };
 
 const HERO_CTA: Record<LangKey, string> = {
@@ -156,7 +156,7 @@ function Hero({ language, state, onStart }: HeroProps) {
         <div className="min-w-0">
           <span className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-white sm:text-[10px]">
             <Sparkles className="h-3 w-3" />
-            Krishna Anandam · Voice concierge
+            AI Voice Assistant · Krishna Anandam
           </span>
           <h1 className="mt-4 font-display text-[1.75rem] leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]">
             {WELCOME_TITLE}
