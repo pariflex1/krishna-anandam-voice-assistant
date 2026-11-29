@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Krishna Anandam logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3f3f46"/>
+      <stop offset="1" stop-color="#0a0a0a"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <circle cx="64" cy="64" r="46" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.35"/>
+  <path d="M42 84V44h5v40zM86 84V44h-5v40z" fill="#ffffff" opacity="0.4"/>
+  <text x="64" y="77" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="700" text-anchor="middle" fill="#ffffff">KA</text>
+  <path d="M46 94h36" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+</svg>

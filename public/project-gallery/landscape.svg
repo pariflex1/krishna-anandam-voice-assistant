@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Krishna Anandam landscaped gardens">
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04100c"/>
+      <stop offset="1" stop-color="#0f4a3a"/>
+    </linearGradient>
+    <linearGradient id="path3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b5747" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#0a231c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#sky3)"/>
+  <circle cx="160" cy="120" r="70" fill="#f4e2b8" opacity="0.3"/>
+
+  <rect y="420" width="800" height="180" fill="#08261d"/>
+
+  <path d="M340 420 Q400 320 460 420 L640 600 L160 600 Z" fill="url(#path3)"/>
+
+  <g fill="#0f3a2b">
+    <circle cx="130" cy="400" r="70"/>
+    <circle cx="260" cy="430" r="50"/>
+    <circle cx="670" cy="390" r="80"/>
+    <circle cx="540" cy="440" r="46"/>
+    <circle cx="60" cy="470" r="54"/>
+  </g>
+  <g fill="#081d16">
+    <rect x="124" y="400" width="12" height="90"/>
+    <rect x="255" y="430" width="10" height="70"/>
+    <rect x="664" y="390" width="12" height="100"/>
+    <rect x="536" y="440" width="8" height="60"/>
+    <rect x="56" y="470" width="8" height="60"/>
+  </g>
+
+  <g stroke="#e6c078" stroke-opacity="0.55" stroke-width="2" fill="none">
+    <path d="M400 600 V330"/>
+    <path d="M400 340 H418"/>
+    <circle cx="400" cy="326" r="6" fill="#e6c078" stroke="none"/>
+  </g>
+
+  <g fill="#0c2c22" stroke="#1b5747" stroke-width="2">
+    <rect x="200" y="520" width="90" height="10" rx="5"/>
+    <rect x="205" y="530" width="8" height="22"/>
+    <rect x="277" y="530" width="8" height="22"/>
+    <rect x="500" y="540" width="90" height="10" rx="5"/>
+    <rect x="505" y="550" width="8" height="22"/>
+    <rect x="577" y="550" width="8" height="22"/>
+  </g>
+</svg>

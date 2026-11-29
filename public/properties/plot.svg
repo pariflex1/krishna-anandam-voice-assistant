@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="Residential plot layout illustration">
+  <defs>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a3b2d"/>
+      <stop offset="1" stop-color="#051a13"/>
+    </linearGradient>
+    <linearGradient id="plotFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12b886" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#12b886" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4e2b8"/>
+      <stop offset="1" stop-color="#e6c078"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#land)"/>
+
+  <g opacity="0.5" stroke="#4ade80" stroke-width="1">
+    <path d="M0 120 H1200"/>
+    <path d="M0 260 H1200"/>
+    <path d="M0 400 H1200"/>
+    <path d="M0 540 H1200"/>
+    <path d="M200 0 V750"/>
+    <path d="M450 0 V750"/>
+    <path d="M700 0 V750"/>
+    <path d="M950 0 V750"/>
+  </g>
+
+  <rect x="0" y="612" width="1200" height="138" fill="#071a14"/>
+  <rect x="0" y="612" width="1200" height="3" fill="#e6c078" opacity="0.4"/>
+  <g stroke="#f4e2b8" stroke-opacity="0.35" stroke-width="4" stroke-dasharray="26 22">
+    <path d="M60 681 H1140"/>
+  </g>
+
+  <g>
+    <rect x="70" y="150" width="300" height="190" rx="10" fill="url(#plotFill)" stroke="#e6c078" stroke-width="3"/>
+    <rect x="400" y="150" width="300" height="190" rx="10" fill="url(#plotFill)" stroke="#4ade80" stroke-opacity="0.35" stroke-width="2"/>
+    <rect x="730" y="150" width="300" height="190" rx="10" fill="url(#plotFill)" stroke="#4ade80" stroke-opacity="0.35" stroke-width="2"/>
+
+    <rect x="70" y="370" width="300" height="190" rx="10" fill="url(#plotFill)" stroke="#4ade80" stroke-opacity="0.35" stroke-width="2"/>
+    <rect x="400" y="370" width="300" height="190" rx="10" fill="url(#plotFill)" stroke="#4ade80" stroke-opacity="0.35" stroke-width="2"/>
+    <rect x="730" y="370" width="300" height="190" rx="10" fill="url(#plotFill)" stroke="#4ade80" stroke-opacity="0.35" stroke-width="2"/>
+  </g>
+
+  <g fill="url(#gold)">
+    <text x="220" y="252" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700" text-anchor="middle">21 x 46 FT</text>
+    <text x="220" y="284" font-family="Georgia, 'Times New Roman', serif" font-size="18" text-anchor="middle" opacity="0.85">966 SQ FT</text>
+  </g>
+
+  <g fill="#0f3a2b">
+    <circle cx="180" cy="80" r="34"/>
+    <circle cx="1030" cy="80" r="40"/>
+    <circle cx="560" cy="90" r="26"/>
+  </g>
+
+  <g fill="#081d16">
+    <rect x="176" y="80" width="8" height="40"/>
+    <rect x="1026" y="80" width="8" height="46"/>
+    <rect x="557" y="90" width="6" height="30"/>
+  </g>
+
+  <g fill="#e6c078" opacity="0.6">
+    <circle cx="70" cy="150" r="5"/>
+    <circle cx="370" cy="150" r="5"/>
+    <circle cx="70" cy="340" r="5"/>
+    <circle cx="370" cy="340" r="5"/>
+  </g>
+</svg>
